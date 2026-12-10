@@ -1,14 +1,11 @@
-SILVER SPORK — PHASE 2.2 GALLERY UPDATE
+SILVER SPORK — PHASE 2.3 GALLERY UPDATE
 
-Open index.html in a modern browser.
+Open index.html in a modern browser. Keep the assets folder beside it.
 
-This version keeps the horizontal gallery and recipe interactions while updating the exhibition:
-- More natural, straight-on ceiling and floor perspective.
-- Reduced ceiling panel and light effects.
-- Softer polished-concrete floor treatment.
-- Food images displayed directly on the gallery wall with no frames.
-- Sculptures removed.
-- A minimalist white bench appears after every three recipe artworks.
-- Artwork image proportions remain 1:1, 3:4, or 4:3.
-
-The recipe pages remain placeholders until complete recipe content is supplied.
+Updates:
+- Ceiling panels and recessed lighting use a calmer, more natural perspective inspired by the Doodlejub gallery reference.
+- Floor plane and seams use a softer perspective and restrained reflections.
+- Gallery wall/floor proportions have been adjusted to reduce the exaggerated camera angle.
+- The bench now sits directly at the wall/floor boundary, in front of the wall.
+- Artwork is medium-sized, unframed, and presented as wall-mounted canvas with visible canvas depth, soft backlight, and cast shadow.
+- Horizontal gallery navigation and recipe interactions are retained.
