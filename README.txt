@@ -1,11 +1,16 @@
-SILVER SPORK — PHASE 2.3 GALLERY UPDATE
+JUST COOK — WEBSITE PACKAGE
 
-Open index.html in a modern browser. Keep the assets folder beside it.
+Contents
+- just_cook_gallery_with_cutlery_logo.html: the standalone website.
 
-Updates:
-- Ceiling panels and recessed lighting use a calmer, more natural perspective inspired by the Doodlejub gallery reference.
-- Floor plane and seams use a softer perspective and restrained reflections.
-- Gallery wall/floor proportions have been adjusted to reduce the exaggerated camera angle.
-- The bench now sits directly at the wall/floor boundary, in front of the wall.
-- Artwork is medium-sized, unframed, and presented as wall-mounted canvas with visible canvas depth, soft backlight, and cast shadow.
-- Horizontal gallery navigation and recipe interactions are retained.
+How to preview
+1. Extract this ZIP file.
+2. Open the HTML file in a modern web browser.
+
+How to publish
+- Netlify Drop: visit https://app.netlify.com/drop and upload the extracted HTML file.
+- For a simple static site, you can also rename the HTML file to index.html before uploading.
+
+Notes
+- Most artwork and visual assets are embedded directly in the HTML.
+- The Peruvian chicken image and YouTube music embed use external services and require an internet connection.
