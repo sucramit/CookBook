@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#f2eee6" name="theme-color"/>
+<title>Just Cook — It's Easy!</title>
+<style>
+:root{--ivory:#f2eee6;--stone:#dcd4c7;--charcoal:#292824;--slate:#92938e;--silver:#b7b8b3;--gold:#b69a63;--wall:#eeeae2;--floor:#c9c2b8;--line:rgba(41,40,36,.18);--serif:Georgia,'Times New Roman',serif;--sans:Inter,Arial,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background-color:var(--site-background);color:var(--site-on-background)}body{font-family:var(--sans);letter-spacing:.01em}.site-header{position:fixed;z-index:20;top:0;left:0;right:0;height:92px;padding:24px 4.2vw;display:flex;align-items:flex-start;justify-content:space-between;pointer-events:none}.brand,.menu-wrap{pointer-events:auto}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--charcoal)}.spork-mark{width:25px;height:42px;display:block}.brand-name{font:23px/ .9 var(--serif);letter-spacing:.12em}.brand-tag{font:8px var(--sans);letter-spacing:.25em;color:#77736c;margin-top:7px}.menu-wrap{position:relative}.menu-button{border:0;background:transparent;color:var(--charcoal);font:10px var(--sans);letter-spacing:.22em;padding:9px 0;cursor:pointer}.menu-button:after{content:'+';font-size:17px;margin-left:12px;vertical-align:-2px}.menu-panel{position:absolute;right:0;top:38px;width:245px;max-height:min(70vh,520px);overflow:auto;background:rgba(246,243,237,.97);border:1px solid var(--line);box-shadow:0 14px 40px #28231a16;padding:18px 20px;opacity:0;visibility:hidden;transform:translateY(-7px);transition:.22s ease}.menu-panel.open{opacity:1;visibility:visible;transform:translateY(0)}.menu-panel .menu-kicker{font:9px var(--sans);letter-spacing:.2em;color:#89847b;margin-bottom:14px}.category{border-top:1px solid var(--line);padding:11px 0}.category summary{list-style:none;cursor:pointer;font:16px var(--serif);display:flex;justify-content:space-between}.category summary::-webkit-details-marker{display:none}.category summary:after{content:'+';font:13px var(--sans);color:#888}.category[open] summary:after{content:'−'}.category ul{list-style:none;margin:9px 0 0;padding:0 0 0 12px}.category li{font:11px var(--sans);padding:6px 0;color:#716d65}.category li a{color:inherit;text-decoration:none}.category li a:hover{color:#111;text-decoration:underline}
+/* Museum architecture: calm, natural perspective inspired by the reference gallery */
+.gallery-shell{position:fixed;inset:0;overflow:hidden;background-color:var(--site-background);perspective:1600px}
+.ceiling{height:17vh;min-height:104px;position:absolute;top:0;left:0;right:0;z-index:1;overflow:hidden;background:linear-gradient(180deg,#d7d5d0 0%,#e5e3de 58%,#eeece7 100%);border-bottom:1px solid #c7c3bb;box-shadow:0 7px 18px #2c29251a}
+/* Perspective ceiling panels converge gently toward the back wall; lights sit flush, not like a repeated graphic strip. */
+.ceiling:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 11.9%,#9c999144 12%,transparent 12.12%),repeating-linear-gradient(180deg,transparent 0 48%,#9c999133 48.2%,transparent 48.7%);transform:perspective(900px) rotateX(-9deg) scale(1.06,1.2);transform-origin:center top;opacity:.62}
+.ceiling:after{content:'';position:absolute;left:0;right:0;top:55%;height:16px;background:radial-gradient(ellipse at center,rgba(255,255,250,.98) 0 16%,rgba(245,243,235,.85) 19%,rgba(153,151,144,.55) 27%,transparent 46%);background-size:9.2vw 16px;background-repeat:repeat-x;background-position:center;filter:drop-shadow(0 2px 3px #fff8);opacity:.78}
+.wall{position:absolute;top:17vh;bottom:27vh;left:0;right:0;background:linear-gradient(180deg,#f8f7f3 0%,#f4f2ed 72%,#e9e6df 100%)}
+.wall:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 0 24.9%,#d7d2c922 25%,transparent 25.15% 49.9%,#d7d2c922 50%,transparent 50.15% 74.9%,#d7d2c922 75%,transparent 75.15%);pointer-events:none;opacity:.3}
+.baseboard{position:absolute;bottom:27vh;left:0;right:0;height:8px;background:linear-gradient(180deg,#b49f89,#806e5e 55%,#a58e78);box-shadow:0 2px 4px #0002;z-index:3}
+.floor{position:absolute;left:0;right:0;bottom:0;height:27vh;background:linear-gradient(180deg,#bdbbb5 0%,#aaa9a4 40%,#999994 100%);overflow:hidden}
+.floor:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 19.8%,#66666012 20%,transparent 20.15%),repeating-linear-gradient(180deg,transparent 0 46%,#6666600b 46.2%,transparent 46.5%),linear-gradient(180deg,#ffffff12,transparent 35%,#5556500c);transform:perspective(780px) rotateX(24deg) scale(1.08,1.22);transform-origin:top center;opacity:.62}
+.floor:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,#ffffff26,transparent 68%),linear-gradient(90deg,#ffffff08,transparent 24%,#00000005 50%,transparent 76%,#ffffff08);pointer-events:none}
+.gallery-track{position:absolute;z-index:4;top:17vh;bottom:27vh;left:0;display:flex;align-items:center;gap:clamp(90px,13vw,220px);padding:0 14vw 0 13vw;width:max-content;will-change:scroll-position}.gallery-viewport{position:absolute;inset:0;touch-action:pan-x;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab;z-index:5}.gallery-viewport::-webkit-scrollbar{display:none}.gallery-viewport.dragging{cursor:grabbing}.exhibit{position:relative;flex:0 0 auto;display:flex;align-items:center;justify-content:center;height:100%;min-width:clamp(270px,29vw,440px);padding:0 18px}/* Unframed artworks: mounted directly on the wall with restrained halo and natural cast shadow */
+.artwork-link{position:relative;display:block;border:0;background:transparent;padding:0;cursor:pointer;max-height:68%;max-width:min(27vw,360px);filter:drop-shadow(0 13px 12px #34291f30) drop-shadow(0 3px 3px #34291f18);transition:transform .35s ease,filter .35s ease;isolation:isolate}
+.artwork-link:hover{transform:translateY(-3px);filter:drop-shadow(0 13px 13px #34291f28)}
+.artwork-link:focus-visible{outline:2px solid var(--gold);outline-offset:12px}
+.artwork-link img{display:block;width:auto;height:auto;max-width:100%;max-height:54vh;object-fit:contain;aspect-ratio:3/4;background:transparent;box-shadow:0 0 0 0 transparent;outline:1px solid #ffffff26}
+.artwork-link.square img{aspect-ratio:1/1}.artwork-link.landscape img{aspect-ratio:4/3}.artwork-link.portrait img{aspect-ratio:3/4}
+.artwork-link .mat{padding:0;background:transparent;box-shadow:none;position:relative;transform:translateZ(0)}
+.artwork-link .mat:after{content:"";position:absolute;z-index:-1;top:2px;right:-7px;bottom:-2px;width:7px;background:linear-gradient(90deg,#d8d3c9,#aaa49a);transform:skewY(1deg);box-shadow:3px 5px 8px #28231a22}
+.artwork-link .mat img{box-shadow:0 12px 20px #28231a26,0 2px 4px #28231a20}
+.artwork-link .mat:before{content:'';position:absolute;inset:-23px;background:radial-gradient(ellipse at center,rgba(255,229,190,.42),rgba(255,232,202,.20) 42%,transparent 74%);z-index:-2;filter:blur(20px);opacity:.95}
+.frame-label{position:absolute;left:50%;bottom:-42px;transform:translate(-50%,8px);white-space:nowrap;opacity:0;transition:.25s ease;text-align:center;color:#37342e;text-shadow:0 1px 5px #fff9;pointer-events:none}.artwork-link:hover .frame-label,.artwork-link:focus-visible .frame-label{opacity:1;transform:translate(-50%,0)}
+.frame-label strong{display:block;font:17px var(--serif);font-weight:normal}.frame-label span{display:block;font:8px var(--sans);letter-spacing:.2em;text-transform:uppercase;margin-top:5px;color:#777066}
+.bench-stop{flex:0 0 clamp(250px,27vw,390px);height:100%;position:relative;display:flex;align-items:flex-end;justify-content:center;padding-bottom:0}
+.minimal-bench{position:relative;width:clamp(180px,19vw,270px);height:clamp(65px,9vh,100px);filter:drop-shadow(0 15px 12px #29282420)}
+.minimal-bench .bench-seat{position:absolute;left:0;right:0;top:12%;height:22%;background:linear-gradient(180deg,#fff 0%,#f5f4f0 65%,#d9d8d2 100%);border-radius:3px;box-shadow:inset 0 1px 0 #fff,0 2px 4px #0002}
+.minimal-bench .bench-leg{position:absolute;top:31%;bottom:0;width:5px;background:linear-gradient(90deg,#d5d4cf,#fff 45%,#c8c7c1);border-radius:1px}
+.minimal-bench .bench-leg.left{left:9%}.minimal-bench .bench-leg.right{right:9%}
+.minimal-bench:after{content:'';position:absolute;left:-12%;right:-12%;bottom:-9px;height:13px;border-radius:50%;background:#38383326;filter:blur(8px)}
+.bench-caption{position:absolute;bottom:-22px;font:8px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#77736c}
+.nav-controls{position:fixed;z-index:12;right:4.2vw;bottom:5.2vh;display:flex;align-items:center;gap:12px}.nav-controls button{width:38px;height:38px;border:1px solid #77736b66;border-radius:50%;background:#f4f0e8d9;color:#35322d;cursor:pointer;font-size:17px;transition:.2s}.nav-controls button:hover{background:#fff;transform:scale(1.05)}.gallery-note{position:fixed;z-index:12;left:4.2vw;bottom:5.4vh;font:9px var(--sans);letter-spacing:.18em;color:#68645c;text-transform:uppercase}.progress{position:fixed;z-index:12;left:4.2vw;right:calc(4.2vw + 118px);bottom:3.2vh;height:1px;background:#6f685d33}.progress span{display:block;height:1px;width:0;background:#5a554d;transition:width .12s}.recipe-overlay{position:fixed;inset:0;z-index:40;background:#f2eee6;display:none;overflow:auto}.recipe-overlay.open{display:block}.recipe-top{padding:28px 5vw;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}.recipe-close{border:1px solid var(--line);background:transparent;padding:10px 16px;cursor:pointer;font:10px var(--sans);letter-spacing:.15em}.recipe-content{max-width:980px;margin:6vh auto;padding:0 28px 80px}.recipe-hero{display:grid;grid-template-columns:minmax(250px,1fr) minmax(250px,.8fr);gap:5vw;align-items:center}.recipe-hero img{width:100%;aspect-ratio:3/4;object-fit:cover;box-shadow:0 12px 30px #0002}.eyebrow{font:9px var(--sans);letter-spacing:.22em;color:#77736c;text-transform:uppercase}.recipe-hero h1{font:clamp(38px,5vw,68px)/.98 var(--serif);font-weight:normal;margin:18px 0}.recipe-hero p{font:15px/1.7 var(--serif);color:#6d675f}.recipe-placeholder{margin-top:50px;padding-top:24px;border-top:1px solid var(--line);font:13px/1.8 var(--sans);color:#706b63}.recipe-placeholder strong{font:22px var(--serif);font-weight:normal;display:block;margin-bottom:8px}.footer-mark{font:10px var(--sans);letter-spacing:.22em;color:#8a847a;margin-top:36px}
+@media(max-width:700px){
+.site-header{height:72px;padding:18px 20px}.brand-name{font-size:19px}.brand-tag{font-size:7px}
+.ceiling{height:13vh;min-height:78px}.wall{top:13vh;bottom:25vh}.baseboard{bottom:25vh}.floor{height:25vh}
+.gallery-track{top:13vh;bottom:25vh;gap:clamp(42px,9vw,70px);padding:0 10vw}
+.exhibit{min-width:78vw;padding:0 10px}.artwork-link{max-width:76vw;max-height:74%}.artwork-link img{max-height:52vh}
+.bench-stop{flex-basis:76vw;padding-bottom:0}.minimal-bench{width:58vw;height:8vh}
+.nav-controls{right:20px;bottom:4vh}.nav-controls button{width:34px;height:34px}.gallery-note{left:20px;bottom:4.8vh;font-size:8px}.progress{left:20px;right:110px;bottom:2.5vh}
+.recipe-hero{grid-template-columns:1fr}.recipe-hero img{max-height:420px;object-fit:contain;background:#e7e1d7}.recipe-content{margin:4vh auto}.menu-panel{width:min(82vw,290px)}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+:root {
+  --site-primary: #DCD4C7;
+  --site-on-primary: #292824;
+  --site-secondary: #B7B8B3;
+  --site-on-secondary: #292824;
+  --site-background: #F2EEE6;
+  --site-on-background: #292824;
+  --site-font-body: Inter, Arial, sans-serif;
+  --site-font-heading: Georgia, 'Times New Roman', serif;
+  --site-heading-scale: 1;
+  --site-spacing-scale: 1;
+  --site-radius-scale: 1;
+  --site-decoration-opacity: 1;
+}
+html, body, .gallery-shell, .recipe-overlay { background-color: light-dark(var(--site-background), #292824); }
+body { color: light-dark(var(--site-on-background), #F2EEE6); }
+.site-header, .gallery-shell, .recipe-overlay { color-scheme: light dark; }
+
+
+/* Phase 2.4: square black-framed artwork, with exhibit labels below the image. */
+.artwork-link{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  width:clamp(245px,29vw,390px);
+  max-width:none;
+  max-height:none;
+  filter:drop-shadow(0 12px 13px #29282435);
+}
+.artwork-link .mat{
+  display:block;
+  width:100%;
+  padding:11px;
+  background:#171715;
+  border:1px solid #050505;
+  box-shadow:0 2px 4px #0008, 0 12px 24px #29282432;
+}
+.artwork-link .mat:after{display:none}
+.artwork-link .mat:before{inset:-24px}
+.artwork-link .mat img{
+  display:block;
+  width:100%;
+  height:auto;
+  max-width:none;
+  max-height:none;
+  aspect-ratio:1/1;
+  object-fit:cover;
+  outline:0;
+  box-shadow:none;
+}
+.artwork-link img{aspect-ratio:1/1;object-fit:cover}
+.artwork-link.square img,.artwork-link.landscape img,.artwork-link.portrait img{aspect-ratio:1/1}
+.frame-label{
+  position:static;
+  display:block;
+  width:100%;
+  margin-top:15px;
+  transform:translateY(5px);
+  white-space:normal;
+  opacity:0;
+  transition:opacity .25s ease,transform .25s ease;
+  text-align:center;
+  color:#37342e;
+  text-shadow:none;
+}
+.artwork-link:hover .frame-label,.artwork-link:focus-visible .frame-label{
+  opacity:1;
+  transform:translateY(0);
+}
+.frame-label strong{font-size:18px;line-height:1.2}
+.frame-label span{margin-top:6px}
+.music-toggle{
+  position:fixed;
+  z-index:18;
+  left:4.2vw;
+  bottom:5.0vh;
+  display:grid;
+  place-items:center;
+  width:42px;
+  height:42px;
+  box-sizing:border-box;
+  border:1px solid #77736b77;
+  border-radius:50%;
+  padding:0;
+  background:#f4f0e8e8;
+  color:#35322d;
+  cursor:pointer;
+  box-shadow:0 3px 12px #29282412;
+}
+.music-toggle .music-symbol{display:block;font-size:21px;line-height:1}
+.music-toggle[aria-pressed="true"]{width:42px;height:42px;border-radius:50%;padding:0;background:#292824;color:#f2eee6;border-color:#292824}
+.music-toggle[aria-pressed="false"],.music-toggle[aria-pressed="true"]{border-radius:50%;}
+.music-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+@media(max-width:700px){
+  .artwork-link{width:min(76vw,390px);max-width:none;max-height:none}
+  .artwork-link .mat{padding:8px}
+  .frame-label{margin-top:12px}
+  .music-toggle{left:20px;bottom:4vh;width:40px;height:40px}
+}
+
+
+/* User-supplied gallery environment and square frame asset */
+.gallery-shell {
+  background-color:#d7d5d1;
+}
+.gallery-photo-background {
+  position:absolute;
+  inset:0;
+  z-index:0;
+  background-image:url("assets/image-01.jpg");
+  background-size:cover;
+  background-position:center center;
+  background-repeat:no-repeat;
+}
+.gallery-viewport {
+  z-index:2;
+}
+.gallery-track {
+  z-index:2;
+}
+.artwork-link {
+  max-width:min(27vw,360px);
+  width:min(27vw,360px);
+  max-height:none;
+  filter:drop-shadow(0 13px 13px #0005);
+}
+.artwork-link .mat {
+  display:block;
+  position:relative;
+  width:100%;
+  aspect-ratio:1 / 1;
+  padding:0;
+  background:transparent;
+  box-shadow:none;
+  overflow:visible;
+}
+.artwork-link .mat img {
+  position:absolute;
+  inset:24px;
+  width:calc(100% - 48px);
+  height:calc(100% - 48px);
+  aspect-ratio:1 / 1;
+  object-fit:cover;
+  z-index:1;
+  box-shadow:none;
+}
+.artwork-link .mat::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:2;
+  pointer-events:none;
+  background-image:url("assets/image-02.png");
+  background-size:100% 100%;
+  background-repeat:no-repeat;
+  filter:drop-shadow(0 4px 5px #0004);
+}
+@media (max-width:700px) {
+  .artwork-link {
+    width:min(62vw,320px);
+    max-width:min(62vw,320px);
+  }
+  .artwork-link .mat img {
+    inset:20px;
+    width:calc(100% - 40px);
+    height:calc(100% - 40px);
+  }
+}
+
+
+/* Square black gallery frames; artwork labels sit below the frame, never over the image. */
+.artwork-link {
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  justify-content:flex-start;
+  width:min(27vw,360px);
+  max-width:min(27vw,360px);
+  height:auto;
+  max-height:none;
+  padding:0;
+  background:transparent;
+  border:0;
+  overflow:visible;
+}
+.artwork-link .mat {
+  display:block;
+  position:relative;
+  width:100%;
+  aspect-ratio:1 / 1;
+  padding:0;
+  overflow:hidden;
+  background:#171717;
+  border:1px solid #080808;
+  box-shadow:0 3px 5px #0007, 0 13px 22px #0004;
+}
+.artwork-link .mat::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:2;
+  pointer-events:none;
+  background-image:url("assets/image-02.png");
+  background-size:100% 100%;
+  background-position:center;
+  background-repeat:no-repeat;
+}
+.artwork-link .mat::after {
+  content:none;
+}
+.artwork-link .mat img {
+  position:absolute;
+  z-index:1;
+  left:7.2%;
+  top:7.2%;
+  width:85.6%;
+  height:85.6%;
+  max-width:none;
+  max-height:none;
+  aspect-ratio:1 / 1;
+  object-fit:cover;
+  outline:0;
+  box-shadow:none;
+}
+.frame-label {
+  position:static;
+  display:block;
+  width:100%;
+  margin:13px 0 0;
+  padding:0 4px;
+  transform:none;
+  white-space:normal;
+  opacity:0;
+  text-align:center;
+  color:#292824;
+  text-shadow:none;
+  pointer-events:none;
+  transition:opacity .22s ease;
+}
+.artwork-link:hover .frame-label,
+.artwork-link:focus-visible .frame-label {
+  opacity:1;
+  transform:none;
+}
+.frame-label strong {
+  display:block;
+  font:17px/1.2 Georgia,'Times New Roman',serif;
+  font-weight:normal;
+}
+.frame-label span {
+  display:block;
+  margin-top:5px;
+  font:8px/1.3 Inter,Arial,sans-serif;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:#777066;
+}
+@media(max-width:700px) {
+  .artwork-link {
+    width:76vw;
+    max-width:76vw;
+  }
+  .frame-label {
+    margin-top:10px;
+  }
+}
+
+
+/* One single black frame around each square artwork. */
+.artwork-link .mat {
+  position:relative;
+  display:block;
+  width:100%;
+  aspect-ratio:1 / 1;
+  box-sizing:border-box;
+  padding:9px;
+  overflow:hidden;
+  background:#151515;
+  border:0;
+  box-shadow:0 3px 5px #0007, 0 13px 22px #0004;
+}
+.artwork-link .mat::before,
+.artwork-link .mat::after {
+  content:none !important;
+  display:none !important;
+}
+.artwork-link .mat img {
+  position:static;
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:none;
+  max-height:none;
+  aspect-ratio:1 / 1;
+  object-fit:cover;
+  outline:0;
+  border:0;
+  box-shadow:none;
+}
+
+
+/* Subtle gallery-grade frame finish: satin-black wood, fine grain and soft bevel. */
+.artwork-link .mat {
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.16), transparent 18%, transparent 78%, rgba(0,0,0,.34)),
+    repeating-linear-gradient(2deg, rgba(255,255,255,.025) 0 1px, rgba(0,0,0,.035) 1px 3px),
+    linear-gradient(145deg, #292929 0%, #111 48%, #202020 100%);
+  border:1px solid #080808;
+  padding:9px;
+  box-shadow:
+    0 1px 1px rgba(255,255,255,.2) inset,
+    0 -1px 2px rgba(0,0,0,.8) inset,
+    0 3px 5px rgba(0,0,0,.42),
+    0 14px 23px rgba(0,0,0,.28);
+}
+.artwork-link .mat img {
+  box-shadow:
+    0 1px 2px rgba(0,0,0,.48),
+    0 5px 11px rgba(0,0,0,.24);
+  outline:1px solid rgba(255,255,255,.13);
+}
+.artwork-link:hover .mat {
+  box-shadow:
+    0 1px 1px rgba(255,255,255,.2) inset,
+    0 -1px 2px rgba(0,0,0,.8) inset,
+    0 4px 7px rgba(0,0,0,.45),
+    0 17px 27px rgba(0,0,0,.32);
+}
+
+
+/* Realistic gallery bench, grounded on the floor with a matching room perspective. */
+.bench-stop {
+  flex:0 0 clamp(320px,35vw,480px);
+  margin-left:calc(clamp(90px,13vw,220px) * -0.45);
+  margin-right:calc(clamp(90px,13vw,220px) * -0.45);
+  height:calc(100% + 27vh);
+  margin-bottom:-27vh;
+  position:relative;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  padding:0 0 5.2vh;
+  perspective:900px;
+  z-index:5;
+}
+.gallery-bench {
+  position:relative;
+  width:clamp(300px,34vw,470px);
+  height:clamp(78px,10.5vh,108px);
+  transform:perspective(900px) rotateX(12deg);
+  transform-origin:center bottom;
+  filter:drop-shadow(0 5px 4px rgba(0,0,0,.16));
+}
+.bench-top {
+  position:absolute;
+  z-index:3;
+  left:0;
+  right:0;
+  top:0;
+  height:20px;
+  border-radius:2px 2px 1px 1px;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.28),transparent 35%),
+    repeating-linear-gradient(0deg,rgba(75,39,12,.07) 0 1px,transparent 1px 4px),
+    linear-gradient(180deg,#c99b68 0%,#b9844d 48%,#8d5b31 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.48),
+    inset 0 -2px 3px rgba(62,35,15,.3),
+    0 2px 3px rgba(0,0,0,.2);
+}
+.bench-top:after {
+  content:"";
+  position:absolute;
+  left:4px;
+  right:4px;
+  bottom:3px;
+  height:1px;
+  background:rgba(75,43,20,.28);
+}
+.bench-top:before {
+  content:"";
+  position:absolute;
+  left:1px;
+  right:1px;
+  top:-11px;
+  height:12px;
+  background:
+    repeating-linear-gradient(0deg,rgba(75,39,12,.055) 0 1px,transparent 1px 4px),
+    linear-gradient(180deg,#d6ad7d 0%,#c69660 58%,#ad7948 100%);
+  clip-path:polygon(4% 0,96% 0,100% 100%,0 100%);
+  border-radius:2px 2px 0 0;
+  box-shadow:inset 0 1px rgba(255,255,255,.42),0 -1px 2px rgba(0,0,0,.12);
+}
+.bench-apron {
+  position:absolute;
+  z-index:2;
+  left:3px;
+  right:3px;
+  top:15px;
+  height:9px;
+  background:linear-gradient(180deg,#a66f3e,#80502b);
+  box-shadow:inset 0 1px rgba(255,220,170,.22),0 2px 3px rgba(0,0,0,.18);
+}
+.bench-support {
+  position:absolute;
+  z-index:1;
+  top:20px;
+  bottom:0;
+  width:17px;
+  background:
+    linear-gradient(90deg,#714522 0%,#a66e3e 22%,#c18a55 48%,#986037 78%,#6d4225 100%);
+  box-shadow:inset 1px 0 rgba(255,226,185,.24),inset -2px 0 rgba(45,24,10,.25);
+}
+.bench-support.left {left:3px}
+.bench-support.right {right:3px}
+.bench-ground-shadow {
+  position:absolute;
+  z-index:0;
+  left:-8%;
+  right:-8%;
+  bottom:-9px;
+  height:18px;
+  border-radius:50%;
+  background:rgba(25,24,22,.32);
+  filter:blur(9px);
+}
+@media(max-width:700px) {
+  .bench-stop {
+    flex-basis:82vw;
+    margin-left:calc(clamp(42px,9vw,70px) * -0.45);
+    margin-right:calc(clamp(42px,9vw,70px) * -0.45);
+    height:calc(100% + 25vh);
+    margin-bottom:-25vh;
+    padding-bottom:4vh;
+  }
+  .gallery-bench {
+    width:clamp(270px,78vw,390px);
+    height:clamp(72px,9vh,90px);
+  }
+  .bench-top {height:14px}
+  .bench-apron {top:12px;height:8px}
+  .bench-support {top:17px;width:14px}
+}
+
+
+
+/* The bench belongs to the floor, not to the wall's artwork layout.
+   Its stop has no layout width, so the two artworks keep one normal gallery gap. */
+.bench-stop {
+  flex: 0 0 0px !important;
+  width: 0 !important;
+  margin-left: calc(clamp(64px,10vw,160px) * -0.5) !important;
+  margin-right: calc(clamp(64px,10vw,160px) * -0.5) !important;
+  overflow: visible;
+}
+.gallery-bench {
+  position: absolute;
+  left: 50%;
+  bottom: 5.2vh;
+  transform: translateX(-50%) perspective(900px) rotateX(12deg);
+}
+@media (max-width:700px) {
+  .bench-stop {
+    flex-basis: 0px !important;
+    margin-left: calc(clamp(34px,7vw,54px) * -0.5) !important;
+    margin-right: calc(clamp(34px,7vw,54px) * -0.5) !important;
+  }
+  .gallery-bench {
+    bottom: 4vh;
+  }
+}
+
+
+/* Equal-width wall artwork bays; the floor bench does not consume a wall bay. */
+.gallery-track > .exhibit {
+  box-sizing: border-box !important;
+  flex: 0 0 clamp(270px, 29vw, 440px) !important;
+  width: clamp(270px, 29vw, 440px) !important;
+  min-width: clamp(270px, 29vw, 440px) !important;
+  max-width: clamp(270px, 29vw, 440px) !important;
+  padding-left: 18px !important;
+  padding-right: 18px !important;
+}
+.gallery-track > .bench-stop {
+  box-sizing: border-box !important;
+  flex: 0 0 0px !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: 0 !important;
+  margin-left: calc(clamp(64px,10vw,160px) * -0.5) !important;
+  margin-right: calc(clamp(64px,10vw,160px) * -0.5) !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+.gallery-track > .bench-stop .gallery-bench {
+  width: clamp(300px,34vw,470px);
+}
+@media (max-width:700px) {
+  .gallery-track > .exhibit {
+    flex-basis: 78vw !important;
+    width: 78vw !important;
+    min-width: 78vw !important;
+    max-width: 78vw !important;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+  .gallery-track > .bench-stop {
+    flex-basis: 0px !important;
+    margin-left: calc(clamp(34px,7vw,54px) * -0.5) !important;
+    margin-right: calc(clamp(34px,7vw,54px) * -0.5) !important;
+  }
+}
+
+ .drink-description{margin:0 0 20px;color:#66645e;line-height:1.65}.drink-meta{display:flex;gap:28px;flex-wrap:wrap;padding:14px 0;border-top:1px solid #d8d1c5;border-bottom:1px solid #d8d1c5;margin:18px 0 24px;font-size:12px;color:#55534d}.drink-meta b{display:block;font:9px var(--sans);letter-spacing:.16em;color:#9a825c;margin-bottom:5px}#recipeDetails h2{font:24px var(--serif);font-weight:500;margin:22px 0 10px;color:#292824}#recipeDetails ul,#recipeDetails ol{padding-left:20px;line-height:1.75;color:#494741}#recipeDetails li{padding-left:4px;margin:4px 0}
+
+/* Normalize every artwork-to-artwork interval, including the newly added Drinks exhibits. */
+.gallery-track {
+  column-gap: clamp(64px,10vw,160px) !important;
+  row-gap: 0 !important;
+}
+.gallery-track > .exhibit {
+  margin-left:0 !important;
+  margin-right:0 !important;
+  flex-grow:0 !important;
+  flex-shrink:0 !important;
+  flex-basis:clamp(270px,29vw,440px) !important;
+  width:clamp(270px,29vw,440px) !important;
+  min-width:clamp(270px,29vw,440px) !important;
+  max-width:clamp(270px,29vw,440px) !important;
+}
+@media(max-width:700px) {
+  .gallery-track {
+    column-gap:clamp(34px,7vw,54px) !important;
+  }
+  .gallery-track > .exhibit {
+    flex-basis:78vw !important;
+    width:78vw !important;
+    min-width:78vw !important;
+    max-width:78vw !important;
+  }
+}
+
+/* Final gallery spacing override: every artwork bay uses the same interval. */
+.gallery-track {
+  gap: 64px !important;
+  column-gap: 64px !important;
+  row-gap: 0 !important;
+}
+.gallery-track > .exhibit {
+  margin-inline: 0 !important;
+}
+.gallery-track > .bench-stop {
+  flex: 0 0 0 !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: 0 !important;
+  margin-inline: -32px !important;
+  padding: 0 !important;
+}
+@media (max-width: 700px) {
+  .gallery-track {
+    gap: 32px !important;
+    column-gap: 32px !important;
+  }
+  .gallery-track > .bench-stop {
+    margin-inline: -16px !important;
+  }
+}
+
+
+/* Ensure recipe category headings are clearly visible in the menu. */
+#menuPanel details.category > summary {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  min-height: 34px !important;
+  color: #292824 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  font-family: Georgia, 'Times New Roman', serif !important;
+  font-size: 17px !important;
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
+  cursor: pointer !important;
+}
+#menuPanel details.category > summary::marker {
+  content: '' !important;
+}
+#menuPanel details.category > summary::after {
+  color: #8b795b !important;
+  font-family: Arial, sans-serif !important;
+  font-size: 15px !important;
+}
+#menuPanel details.category {
+  display: block !important;
+  color: #292824 !important;
+  visibility: visible !important;
+}
+#menuPanel .menu-kicker {
+  color: #777168 !important;
+}
+
+</style>
+<style>
+.peruvian-recipe{font-family:Arial,sans-serif;color:#292824;font-size:14px;line-height:1.7}
+.peruvian-kicker,.peruvian-sauce-meta{font-size:9px;letter-spacing:.16em;color:#8b806f;text-transform:uppercase}
+.peruvian-intro{font:16px/1.7 Georgia,serif;color:#514b43;margin:16px 0}
+.peruvian-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#e8e2d8;border:1px solid #c9c0b4;margin:22px 0}
+.peruvian-meta span{padding:12px;border-right:1px solid #c9c0b4}
+.peruvian-meta span:last-child{border:0}
+.peruvian-meta b{display:block;font-size:9px;letter-spacing:.1em;color:#786d60;margin-bottom:5px}
+.peruvian-recipe h2{font:600 21px Georgia,serif;border-top:1px solid #c9c0b4;padding-top:18px;margin:30px 0 10px}
+.peruvian-recipe h3{font:600 14px Arial,sans-serif;margin:18px 0 7px}
+.peruvian-recipe ul{padding-left:20px;line-height:1.8}
+.peruvian-steps{padding-left:22px}
+.peruvian-steps li{padding:0 0 13px 5px;margin-bottom:12px;border-bottom:1px solid #d9d1c6}
+.peruvian-steps b{font-weight:600}
+.peruvian-steps p{margin:5px 0;color:#514b43}
+.peruvian-closing{text-align:center;background:#e8e2d8;border:1px solid #c9c0b4;padding:26px 16px;margin-top:28px}
+.peruvian-closing span,.peruvian-closing small{font-size:9px;letter-spacing:.14em;color:#8b806f}
+.peruvian-closing p{font:italic 24px Georgia,serif;color:#786d60;margin:12px 0}
+@media(max-width:600px){.peruvian-meta{grid-template-columns:repeat(2,minmax(0,1fr))}.peruvian-meta span:nth-child(2){border-right:0}.peruvian-meta span:nth-child(-n+2){border-bottom:1px solid #c9c0b4}}
+</style>
+<style>
+#recipeImage.peruvian-hero-image{display:block;width:100%;max-height:520px;object-fit:cover;object-position:center 48%;margin:0 auto 26px;border-radius:2px;box-shadow:0 12px 30px rgba(35,30,22,.16)}
+.peruvian-photo-credit{display:block;margin:-15px 0 22px;text-align:right;font:9px Arial,sans-serif;letter-spacing:.08em;color:#92938e}
+.peruvian-photo-credit a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+</style>
+<style>
+.recipe-hero img#recipeImage.peruvian-hero-image,
+.recipe-hero img#recipeImage{max-width:100%;height:auto;object-fit:cover;visibility:visible}
+</style>
+
+<style id="gallery-end-navigation-state">
+.nav-controls button:disabled{
+  opacity:.22!important;
+  cursor:default!important;
+  pointer-events:none!important;
+  transform:none!important;
+  background:rgba(244,240,232,.55)!important;
+  border-color:rgba(119,115,107,.25)!important;
+}
+.nav-controls button:not(:disabled){opacity:1;pointer-events:auto}
+</style>
+
+
+<style id="hide-gallery-progress-line-and-terminal-arrows">
+/* Hide the navigation control completely when no artwork exists in that direction. */
+.nav-controls button[hidden]{display:none!important;visibility:hidden!important;opacity:0!important}
+/* The progress indicator is intentionally removed for a cleaner gallery floor edge. */
+.progress,#progressBar{display:none!important;visibility:hidden!important;height:0!important;border:0!important;background:transparent!important}
+</style>
+
+
+<style id="white-gallery-bench">
+/* White painted timber bench with subtle grain, seams, and dimensional shadows. */
+.gallery-bench .bench-top {
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.96),rgba(255,255,255,.18) 28%,rgba(80,76,68,.10) 100%),
+    repeating-linear-gradient(92deg,transparent 0 39px,rgba(100,96,88,.12) 40px,transparent 42px 81px),
+    repeating-linear-gradient(0deg,rgba(90,86,78,.07) 0 1px,transparent 1px 5px),
+    linear-gradient(180deg,#fffefa 0%,#f1eee8 45%,#d4d0c8 100%) !important;
+  border:1px solid rgba(120,114,103,.28) !important;
+  box-shadow:inset 0 2px 2px rgba(255,255,255,.95),
+             inset 0 -3px 5px rgba(75,70,62,.18),
+             0 3px 5px rgba(28,18,10,.18) !important;
+}
+.gallery-bench .bench-top:before {
+  background:
+    repeating-linear-gradient(90deg,transparent 0 39px,rgba(100,96,88,.10) 40px,transparent 42px 81px),
+    linear-gradient(180deg,#fff 0%,#eeeae2 58%,#d8d4cc 100%) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.95),0 -1px 2px rgba(0,0,0,.07) !important;
+}
+.gallery-bench .bench-top:after {
+  background:rgba(110,104,94,.20) !important;
+}
+.gallery-bench .bench-apron {
+  background:
+    repeating-linear-gradient(90deg,transparent 0 38px,rgba(100,96,88,.09) 39px,transparent 41px 80px),
+    linear-gradient(180deg,#f3f1eb 0%,#dcd8d0 65%,#c6c1b8 100%) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.85),
+             inset 0 -2px rgba(75,70,62,.16),
+             0 3px 4px rgba(28,18,10,.15) !important;
+}
+.gallery-bench .bench-support {
+  background:linear-gradient(90deg,#bcb8af 0%,#e7e4dd 18%,#fffefa 48%,#e1ded6 76%,#aaa69d 100%) !important;
+  box-shadow:inset 2px 0 rgba(255,255,255,.85),
+             inset -3px 0 rgba(65,61,54,.16),
+             0 2px 3px rgba(35,22,12,.16) !important;
+}
+.gallery-bench .bench-support:after {
+  background:rgba(255,255,255,.55) !important;
+  box-shadow:0 16px rgba(90,85,77,.10) !important;
+}
+.gallery-bench .bench-ground-shadow {
+  background:rgba(24,20,16,.25) !important;
+}
+</style>
+
+
+<style id="brown-wood-gallery-bench">
+/* Warm natural brown wood finish, with visible grain and softly varied walnut tones. */
+.gallery-bench .bench-top {
+  background:
+    linear-gradient(180deg,rgba(255,239,213,.30),transparent 25%,rgba(45,24,10,.16) 100%),
+    repeating-linear-gradient(92deg,transparent 0 39px,rgba(57,29,12,.20) 40px,transparent 42px 81px),
+    repeating-linear-gradient(0deg,rgba(61,31,12,.10) 0 1px,transparent 1px 5px),
+    linear-gradient(180deg,#c99a68 0%,#ad7949 44%,#85542f 100%) !important;
+  border:1px solid rgba(76,43,20,.38) !important;
+  box-shadow:inset 0 2px 2px rgba(255,245,222,.48),
+             inset 0 -3px 5px rgba(48,25,10,.32),
+             0 3px 5px rgba(28,18,10,.22) !important;
+}
+.gallery-bench .bench-top:before {
+  background:
+    repeating-linear-gradient(90deg,transparent 0 39px,rgba(58,31,14,.16) 40px,transparent 42px 81px),
+    linear-gradient(180deg,#d8b184 0%,#c08e5d 58%,#9b683d 100%) !important;
+  box-shadow:inset 0 1px rgba(255,245,222,.50),0 -1px 2px rgba(0,0,0,.10) !important;
+}
+.gallery-bench .bench-top:after {background:rgba(65,34,15,.30) !important}
+.gallery-bench .bench-apron {
+  background:
+    repeating-linear-gradient(90deg,transparent 0 38px,rgba(57,29,12,.14) 39px,transparent 41px 80px),
+    linear-gradient(180deg,#a87345 0%,#89572f 65%,#694022 100%) !important;
+  box-shadow:inset 0 1px rgba(255,224,183,.25),
+             inset 0 -2px rgba(47,25,12,.28),
+             0 3px 4px rgba(28,18,10,.18) !important;
+}
+.gallery-bench .bench-support {
+  background:linear-gradient(90deg,#684020 0%,#986239 20%,#c18b56 48%,#a16a40 78%,#60391f 100%) !important;
+  box-shadow:inset 2px 0 rgba(255,226,185,.25),
+             inset -3px 0 rgba(43,23,11,.28),
+             0 2px 3px rgba(35,22,12,.18) !important;
+}
+.gallery-bench .bench-support:after {
+  background:rgba(255,224,183,.25) !important;
+  box-shadow:0 16px rgba(54,29,14,.14) !important;
+}
+.gallery-bench .bench-ground-shadow {background:rgba(24,20,16,.30) !important}
+</style>
+
+
+<style id="dark-brown-bench-no-vertical-grain">
+/* Deep walnut finish. Remove the vertical board/seam pattern from the seat top. */
+.gallery-bench .bench-top {
+  background:
+    linear-gradient(180deg,rgba(255,231,195,.20),transparent 24%,rgba(28,13,5,.24) 100%),
+    repeating-linear-gradient(0deg,rgba(35,16,6,.12) 0 1px,transparent 1px 6px),
+    linear-gradient(180deg,#754522 0%,#603719 48%,#402312 100%) !important;
+  border:1px solid rgba(43,22,10,.52) !important;
+  box-shadow:inset 0 2px 2px rgba(255,235,205,.28),
+             inset 0 -3px 5px rgba(25,11,4,.42),
+             0 3px 5px rgba(28,18,10,.25) !important;
+}
+.gallery-bench .bench-top:before {
+  background:
+    linear-gradient(180deg,#93643b 0%,#754a29 58%,#4d2b16 100%) !important;
+  box-shadow:inset 0 1px rgba(255,235,205,.30),0 -1px 2px rgba(0,0,0,.12) !important;
+}
+.gallery-bench .bench-top:after {
+  background:rgba(37,18,8,.38) !important;
+}
+.gallery-bench .bench-apron {
+  background:linear-gradient(180deg,#60391f 0%,#4b2a15 68%,#351b0d 100%) !important;
+  box-shadow:inset 0 1px rgba(255,213,169,.16),
+             inset 0 -2px rgba(25,12,5,.36),
+             0 3px 4px rgba(28,18,10,.20) !important;
+}
+.gallery-bench .bench-support {
+  background:linear-gradient(90deg,#351c0e 0%,#59351d 20%,#80512e 48%,#684025 78%,#32190b 100%) !important;
+  box-shadow:inset 2px 0 rgba(255,220,180,.18),
+             inset -3px 0 rgba(24,11,4,.34),
+             0 2px 3px rgba(35,22,12,.20) !important;
+}
+.gallery-bench .bench-support:after {
+  background:rgba(255,213,169,.18) !important;
+  box-shadow:0 16px rgba(35,17,8,.18) !important;
+}
+</style>
+
+</head>
+<body>
+<header class="site-header">
+<a aria-label="Just Cook home" class="brand" href="#gallery"><img class="spork-mark" src="assets/image-03.png" alt="Just Cook fork, knife and spoon logo"><div><div class="brand-name">JUST COOK</div><div class="brand-tag">IT'S EASY!</div></div></a>
+<div class="menu-wrap"><button aria-expanded="false" class="menu-button" id="menuToggle">MENU</button><nav class="menu-panel" id="menuPanel"><div class="menu-kicker">THE RECIPE COLLECTION</div>
+<details class="category" open=""><summary>Meals</summary><ul>
+<li><a data-recipe="Sausage Fried Rice" href="#recipe">Sausage Fried Rice</a></li>
+<li><a data-recipe="Lasagna Soup" href="#recipe">Lasagna Soup</a></li>
+<li><a data-recipe="Shrimp and Grits" href="#recipe">Shrimp and Grits</a></li>
+<li><a data-recipe="Creamy Rigatoni" href="#recipe">Creamy Rigatoni</a></li>
+<li><a data-recipe="Peruvian Chicken" href="#recipe">Peruvian Chicken with Aji Verde</a></li>
+</ul></details>
+<details class="category"><summary>Appetizers</summary><ul><li>Recipes coming soon</li></ul></details>
+<details class="category"><summary>Drinks</summary><ul>
+<li><a data-recipe="Blood Orange Rosemary Spritz" href="#recipe">Blood Orange Rosemary Spritz</a></li>
+<li><a data-recipe="Iced Vanilla Matcha Latte" href="#recipe">Iced Vanilla Matcha Latte</a></li>
+<li><a data-recipe="Hibiscus Citrus Iced Tea" href="#recipe">Hibiscus Citrus Iced Tea</a></li>
+<li><a data-recipe="Strawberry Basil Lemonade" href="#recipe">Strawberry Basil Lemonade</a></li>
+</ul></details>
+<details class="category"><summary>Desserts</summary><ul><li>Recipes coming soon</li></ul></details>
+<details class="category"><summary>Healthy</summary><ul><li>Recipes coming soon</li></ul></details></nav></div>
+</header>
+<main aria-label="Just Cook horizontal art gallery" class="gallery-shell" id="gallery">
+<div aria-hidden="true" class="gallery-photo-background"></div>
+<div class="gallery-viewport" id="viewport"><div class="gallery-track" id="track">
+<section class="exhibit"><button aria-label="Open Sausage Fried Rice recipe" class="artwork-link portrait" data-recipe="Sausage Fried Rice"><span class="mat"><img alt="Sausage fried rice with egg, vegetables and scallions" src="assets/image-04.jpg"/></span><span class="frame-label"><strong>Sausage Fried Rice</strong><span>Recipe exhibit · 001</span></span></button></section>
+<section class="exhibit"><button aria-label="Open Lasagna Soup recipe" class="artwork-link portrait" data-recipe="Lasagna Soup"><span class="mat"><img alt="Lasagna soup with pasta, tomato broth and ricotta" src="assets/image-05.jpg"/></span><span class="frame-label"><strong>Lasagna Soup</strong><span>Recipe exhibit · 002</span></span></button></section>
+<section class="exhibit"><button aria-label="Open Shrimp and Grits recipe" class="artwork-link square" data-recipe="Shrimp and Grits"><span class="mat"><img alt="Shrimp and grits with herbs and bacon" src="assets/image-06.jpg"/></span><span class="frame-label"><strong>Shrimp and Grits</strong><span>Recipe exhibit · 003</span></span></button></section>
+<section aria-label="Wooden gallery bench" class="bench-stop"><div aria-hidden="true" class="gallery-bench"><span class="bench-top"></span><span class="bench-apron"></span><span class="bench-support left"></span><span class="bench-support right"></span><span class="bench-ground-shadow"></span></div></section>
+<section class="exhibit"><button aria-label="Open Creamy Rigatoni recipe" class="artwork-link portrait" data-recipe="Creamy Rigatoni"><span class="mat"><img alt="Creamy tomato rigatoni pasta" src="assets/image-07.jpg"/></span><span class="frame-label"><strong>Creamy Rigatoni</strong><span>Recipe exhibit · 004</span></span></button></section>
+<section class="exhibit"><button aria-label="Open Blood Orange Rosemary Spritz recipe" class="artwork-link square" data-recipe="Blood Orange Rosemary Spritz"><span class="mat"><img alt="Blood Orange Rosemary Spritz" src="assets/image-08.webp"/></span><span class="frame-label"><strong>Blood Orange Rosemary Spritz</strong><span>Recipe exhibit · 005</span></span></button></section>
+<section class="exhibit"><button aria-label="Open Iced Vanilla Matcha Latte recipe" class="artwork-link square" data-recipe="Iced Vanilla Matcha Latte"><span class="mat"><img alt="Iced Vanilla Matcha Latte" src="assets/image-09.webp"/></span><span class="frame-label"><strong>Iced Vanilla Matcha Latte</strong><span>Recipe exhibit · 006</span></span></button></section><section aria-label="Wooden gallery bench between exhibits 6 and 7" class="bench-stop"><div aria-hidden="true" class="gallery-bench"><span class="bench-top"></span><span class="bench-apron"></span><span class="bench-support left"></span><span class="bench-support right"></span><span class="bench-ground-shadow"></span></div></section>
+<section class="exhibit"><button aria-label="Open Hibiscus Citrus Iced Tea recipe" class="artwork-link square" data-recipe="Hibiscus Citrus Iced Tea"><span class="mat"><img alt="Hibiscus Citrus Iced Tea" src="assets/image-10.webp"/></span><span class="frame-label"><strong>Hibiscus Citrus Iced Tea</strong><span>Recipe exhibit · 007</span></span></button></section>
+<section class="exhibit"><button aria-label="Open Strawberry Basil Lemonade recipe" class="artwork-link square" data-recipe="Strawberry Basil Lemonade"><span class="mat"><img alt="Strawberry Basil Lemonade" src="assets/image-11.webp"/></span><span class="frame-label"><strong>Strawberry Basil Lemonade</strong><span>Recipe exhibit · 008</span></span></button></section>
+<section class="exhibit"><button aria-label="Open Peruvian Chicken with Aji Verde recipe" class="artwork-link portrait" data-recipe="Peruvian Chicken"><span class="mat"><img alt="Peruvian roasted chicken served with bright green aji verde, lime, and herbs" src="https://assets.epicurious.com/photos/6666102f7ffbd4be62539802/1%3A1/pass/undefined" loading="eager" decoding="async" onerror="this.dataset.fallbackIndex=(+(this.dataset.fallbackIndex||0)+1);this.src=(['https://hips.hearstapps.com/hmg-prod/images/delish-peruvian-chicken-still002-1606858752.jpg?resize=980%3A%2A','https://i0.wp.com/media.zeinaskitchen.se/2023/11/peruansk-kyckling.jpg?fit=1651%2C2000&amp;ssl=1','https://mc-insideout.nyc3.cdn.digitaloceanspaces.com/2025/04/peruvian-chicken-recipe_nerds-with-knives.jpg'])[this.dataset.fallbackIndex-1]||'';"></span><span class="frame-label"><strong>Peruvian Chicken with Aji Verde</strong><span>Recipe exhibit · 009</span></span></button></section><section aria-label="Wooden gallery bench" class="bench-stop"><div aria-hidden="true" class="gallery-bench"><span class="bench-top"></span><span class="bench-apron"></span><span class="bench-support left"></span><span class="bench-support right"></span><span class="bench-ground-shadow"></span></div></section></div></div></main>
+<button aria-label="Play background music" aria-pressed="false" class="music-toggle" id="musicToggle" type="button"><span aria-hidden="true" class="music-symbol">♫</span></button><div class="progress"><span id="progressBar"></span></div><div class="nav-controls"><button aria-label="Scroll gallery left" id="prev">←</button><button aria-label="Scroll gallery right" id="next">→</button></div>
+<section aria-labelledby="recipeTitle" aria-modal="true" class="recipe-overlay" id="recipeOverlay" role="dialog"><div class="recipe-top"><a class="brand" href="#gallery"><div class="brand-name">JUST COOK</div></a><button class="recipe-close" id="recipeClose">RETURN TO GALLERY ×</button></div><div class="recipe-content"><div class="recipe-hero"><img alt="Selected dish" id="recipeImage" src="assets/image-04.jpg"/><div><div class="eyebrow">THE JUST COOK RECIPE COLLECTION</div><h1 id="recipeTitle">Sausage Fried Rice</h1><p>A recipe exhibit from the Just Cook gallery.</p><div class="recipe-placeholder" id="recipeDetails"></div><div class="footer-mark">IT'S EASY!.</div></div></div></div></section>
+<script>
+const viewport=document.getElementById('viewport'),track=document.getElementById('track'),progress=document.getElementById('progressBar');
+// Repeat the exhibition on both sides so horizontal travel can loop without a visible end.
+const originalExhibits=Array.from(track.children);
+let wrapping=false;
+requestAnimationFrame(()=>{viewport.scrollLeft=0;updateProgress();});
+window.addEventListener('load',updateProgress);
+if('ResizeObserver' in window){const gallerySizeObserver=new ResizeObserver(updateProgress);gallerySizeObserver.observe(viewport);gallerySizeObserver.observe(track);}
+const menuToggle=document.getElementById('menuToggle'),menuPanel=document.getElementById('menuPanel');
+menuToggle.addEventListener('click',()=>{const open=menuPanel.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open));});
+document.addEventListener('click',e=>{if(!e.target.closest('.menu-wrap')){menuPanel.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');}});
+function getArtworkItems(){
+  return Array.from(track.querySelectorAll(':scope > .exhibit'));
+}
+function nearestArtworkIndex(){
+  const items=getArtworkItems();
+  if(!items.length) return -1;
+  const viewportCenter=viewport.getBoundingClientRect().left+viewport.clientWidth/2;
+  let nearest=0, nearestDistance=Infinity;
+  items.forEach((item,index)=>{
+    const rect=item.getBoundingClientRect();
+    const distance=Math.abs((rect.left+rect.width/2)-viewportCenter);
+    if(distance<nearestDistance){nearestDistance=distance;nearest=index;}
+  });
+  return nearest;
+}
+function updateNavState(){
+  const items=getArtworkItems();
+  const prev=document.getElementById('prev'),next=document.getElementById('next');
+  const maxScroll=Math.max(0,viewport.scrollWidth-viewport.clientWidth);
+  const atStart=viewport.scrollLeft<=8;
+  const atEnd=maxScroll-viewport.scrollLeft<=8;
+  prev.disabled=!items.length||atStart;
+  next.disabled=!items.length||atEnd;
+  prev.hidden=prev.disabled;
+  next.hidden=next.disabled;
+  prev.setAttribute('aria-hidden',String(prev.hidden));
+  next.setAttribute('aria-hidden',String(next.hidden));
+  prev.setAttribute('aria-disabled',String(prev.disabled));
+  next.setAttribute('aria-disabled',String(next.disabled));
+}
+function updateProgress(){
+  const max=viewport.scrollWidth-viewport.clientWidth;
+  progress.style.width=(max>0?(viewport.scrollLeft/max)*100:0)+'%';
+  updateNavState();
+}
+viewport.addEventListener('scroll',updateProgress,{passive:true});
+window.addEventListener('resize',updateProgress);
+let galleryMoveLocked=false;
+function move(dir){
+  const items=getArtworkItems();
+  if(!items.length || galleryMoveLocked) return;
+  const nearest=nearestArtworkIndex();
+  const nextIndex=nearest+dir;
+  if(nextIndex<0 || nextIndex>=items.length){updateNavState();return;}
+  const target=items[nextIndex];
+  const viewportCenter=viewport.getBoundingClientRect().left+viewport.clientWidth/2;
+  const rect=target.getBoundingClientRect();
+  const targetCenter=rect.left+rect.width/2;
+  const destination=viewport.scrollLeft+(targetCenter-viewportCenter);
+  galleryMoveLocked=true;
+  viewport.scrollTo({left:destination,behavior:'smooth'});
+  const unlock=()=>{galleryMoveLocked=false;updateNavState();};
+  if('onscrollend' in viewport) viewport.addEventListener('scrollend',unlock,{once:true});
+  else setTimeout(unlock,800);
+}
+document.getElementById('prev').addEventListener('click',()=>move(-1));
+document.getElementById('next').addEventListener('click',()=>move(1));
+// Convert vertical wheel motion to horizontal gallery travel; preserve horizontal trackpad input.
+viewport.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();viewport.scrollLeft+=e.deltaY;}},{passive:false});
+// Drag-to-pan support for mouse users; native touch scrolling remains enabled.
+let down=false,startX=0,scrollStart=0;viewport.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.target.closest('button'))return;down=true;startX=e.clientX;scrollStart=viewport.scrollLeft;viewport.classList.add('dragging');viewport.setPointerCapture(e.pointerId);});viewport.addEventListener('pointermove',e=>{if(down)viewport.scrollLeft=scrollStart-(e.clientX-startX);});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>viewport.addEventListener(ev,()=>{down=false;viewport.classList.remove('dragging');}));
+const recipes={'Sausage Fried Rice':'assets/image-04.jpg','Lasagna Soup':'assets/image-05.jpg','Shrimp and Grits':'assets/image-06.jpg','Creamy Rigatoni':'assets/image-07.jpg',"Blood Orange Rosemary Spritz":"assets/image-08.webp","Iced Vanilla Matcha Latte":"assets/image-09.webp","Hibiscus Citrus Iced Tea":"assets/image-10.webp","Strawberry Basil Lemonade":"assets/image-11.webp"};const overlay=document.getElementById('recipeOverlay');const drinkRecipeDetails={"Blood Orange Rosemary Spritz":{"description":"A bright, bittersweet citrus spritz with fragrant rosemary and sparkling water.","time":"5 minutes","yield":"1 glass","ingredients":["½ blood orange, juiced","2 oz fresh orange juice","½ oz rosemary simple syrup","Sparkling water, to top","Ice","Rosemary sprig and blood orange wheel, to garnish"],"steps":["Fill a glass with ice.","Add the blood orange juice and orange juice.","Stir in the rosemary simple syrup.","Top with sparkling water and stir gently.","Garnish and serve immediately."]},"Iced Vanilla Matcha Latte":{"description":"Earthy matcha, soft vanilla, and creamy milk layered over ice.","time":"5 minutes","yield":"1 glass","ingredients":["1 tsp matcha","2 tbsp warm water","¾ cup milk of choice","1 tbsp vanilla syrup","Ice"],"steps":["Whisk the matcha with warm water until smooth and lightly frothy.","Fill a glass with ice and pour in the milk.","Stir the vanilla syrup into the milk.","Slowly pour the whisked matcha over the top.","Stir before drinking, or leave layered for serving."]},"Hibiscus Citrus Iced Tea":{"description":"A vivid ruby hibiscus tea lifted with fresh citrus and a little sweetness.","time":"15 minutes, plus cooling","yield":"4 glasses","ingredients":["4 hibiscus tea bags or 2 tbsp dried hibiscus","4 cups boiling water","3 tbsp honey or sugar, to taste","½ cup fresh orange juice","2 tbsp fresh lime juice","Ice and citrus slices"],"steps":["Steep the hibiscus in boiling water for 8–10 minutes.","Remove tea bags or strain out the flowers.","Stir in honey or sugar while the tea is warm.","Cool completely, then add orange and lime juice.","Serve over ice with citrus slices."]},"Strawberry Basil Lemonade":{"description":"Fresh strawberries, lemon, and basil make a crisp, lightly sweet cooler.","time":"10 minutes","yield":"2 glasses","ingredients":["1½ cups hulled strawberries","¼ cup fresh lemon juice","2 tbsp honey or simple syrup, to taste","1½ cups cold sparkling water","6 fresh basil leaves","Ice"],"steps":["Muddle or blend the strawberries until smooth, then strain if desired.","Stir the lemon juice and honey into the strawberry puree.","Divide the mixture and basil leaves between two ice-filled glasses.","Top with sparkling water and stir gently.","Garnish with a strawberry and basil leaf."]}};
+function renderDrinkRecipe(name){const r=drinkRecipeDetails[name],t=document.getElementById('recipeDetails');if(!r||!t)return;t.innerHTML='<p class="drink-description">'+r.description+'</p><div class="drink-meta"><span><b>READY IN</b> '+r.time+'</span><span><b>MAKES</b> '+r.yield+'</span></div><h2>Ingredients</h2><ul>'+r.ingredients.map(x=>'<li>'+x+'</li>').join('')+'</ul><h2>Method</h2><ol>'+r.steps.map(x=>'<li>'+x+'</li>').join('')+'</ol>';}
+
+function renderPeruvianChickenRecipe(){
+  const t=document.getElementById('recipeDetails');
+  const hero=document.getElementById('recipeImage');
+  hero.style.display='block';
+  hero.removeAttribute('hidden');
+  hero.style.visibility='visible';
+  hero.style.opacity='1';
+  hero.style.height='auto';
+  hero.src='https://assets.epicurious.com/photos/6666102f7ffbd4be62539802/1%3A1/pass/undefined';
+  const photoFallbacks=['https://hips.hearstapps.com/hmg-prod/images/delish-peruvian-chicken-still002-1606858752.jpg?resize=980%3A%2A','https://i0.wp.com/media.zeinaskitchen.se/2023/11/peruansk-kyckling.jpg?fit=1651%2C2000&amp;ssl=1','https://mc-insideout.nyc3.cdn.digitaloceanspaces.com/2025/04/peruvian-chicken-recipe_nerds-with-knives.jpg'];
+  hero.dataset.fallbackIndex='0';
+  hero.onerror=()=>{const i=Number(hero.dataset.fallbackIndex||0);if(i<photoFallbacks.length){hero.dataset.fallbackIndex=String(i+1);hero.src=photoFallbacks[i];}else{hero.onerror=null;hero.alt='Peruvian chicken photo could not be loaded';}};
+  hero.alt='Peruvian roasted chicken with creamy green aji verde sauce, lime, and herbs';
+  t.innerHTML=`
+    <div class="peruvian-recipe">
+      <div class="peruvian-kicker">SOUTH AMERICAN CUISINE · PERU / RECIPE NO. 001</div>
+      <a class="peruvian-photo-credit" href="https://www.epicurious.com/recipes/food/views/peruvian-style-roast-chicken-with-tangy-green-sauce" target="_blank" rel="noopener">PHOTO REFERENCE · EPICURIOUS</a>
+      <p class="peruvian-intro">Bold Peruvian-inspired roasted chicken infused with a vibrant blend of aji panca, garlic, citrus, and warm spices. Served alongside a creamy, herbaceous aji verde sauce with fresh cilantro, jalapeño, and lime.</p>
+      <div class="peruvian-meta">
+        <span><b>PREP TIME</b>10 min</span><span><b>COOK TIME</b>30–40 min</span>
+        <span><b>SERVINGS</b>2–3</span><span><b>TOTAL TIME</b>50 min</span>
+      </div>
+      <h2>01 — THE INGREDIENTS</h2><h3>Peruvian Marinated Chicken</h3>
+      <ul>
+        <li>6 boneless, skinless chicken thighs</li><li>Olive oil, for drizzling</li>
+        <li>1½ tbsp all-purpose seasoning</li><li>1 tbsp orange pepper seasoning</li>
+        <li>1 tsp smoked paprika</li><li>1 tsp dried oregano</li><li>2 tsp ground annatto</li>
+        <li>2 tsp ground cumin</li><li>1 tbsp aji panca paste</li><li>1 tsp ginger paste</li>
+        <li>Juice of 1 lime</li><li>4 garlic cloves</li><li>2 tbsp soy sauce</li><li>2 drops Maggi Jugo</li>
+      </ul>
+      <h2>02 — PREPARATION</h2>
+      <ol class="peruvian-steps">
+        <li><b>Prepare the chicken</b><p>Preheat the oven to 375°F. Drizzle olive oil over the chicken. Add ½ tbsp all-purpose seasoning, ½ tbsp orange pepper seasoning, and the smoked paprika. Massage the seasonings into the chicken.</p></li>
+        <li><b>Create the marinade</b><p>Add the remaining all-purpose seasoning and orange pepper seasoning, oregano, annatto, cumin, aji panca paste, ginger paste, lime juice, garlic, soy sauce, and Maggi Jugo to a food processor. Blend until smooth.</p></li>
+        <li><b>Marinate</b><p>Coat the chicken thoroughly with the blended marinade. Massage well to ensure every piece is covered.</p></li>
+        <li><b>Roast the chicken</b><p>Place the chicken in a cast-iron pan and roast for approximately 30 minutes, or until the internal temperature reaches 175°F. Every 10–15 minutes, brush the pan juices over the chicken. Broil for 5–10 minutes to develop color.</p></li>
+        <li><b>Serve</b><p>Remove the chicken from the oven and serve immediately with freshly prepared aji verde sauce.</p></li>
+      </ol>
+      <h2>03 — AJI VERDE SAUCE</h2>
+      <div class="peruvian-sauce-meta">THE ACCOMPANIMENT · PREP 5 MIN · TOTAL 5 MIN · SERVES 1</div>
+      <p class="peruvian-intro">A creamy, bright green sauce with fresh herbs, jalapeño heat, citrus, and a subtle hint of mint. The perfect contrast to the deeply seasoned roasted chicken.</p>
+      <h3>Equipment</h3><p>Food processor</p><h3>Ingredients</h3>
+      <ul>
+        <li>¼ cup mayonnaise</li><li>1 seeded jalapeño pepper</li><li>1 tbsp olive oil</li>
+        <li>½ tbsp ground coriander</li><li>½ bunch cilantro</li><li>2 garlic cloves</li>
+        <li>Juice of 1 lime</li><li>1 tbsp salt</li><li>½ tbsp aji panca paste</li><li>A few mint leaves</li>
+      </ul>
+      <h3>Preparation</h3>
+      <ol class="peruvian-steps"><li><b>Blend the ingredients</b><p>Add all ingredients to a food processor and blend until smooth. Transfer to a serving bowl.</p></li></ol>
+      <div class="peruvian-closing"><span>04 — FINAL PRESENTATION</span><p>“A balance of fire, citrus, and freshness.”</p><small>FIG. 001 — PERUVIAN CHICKEN WITH AJI VERDE</small></div>
+    </div>`;
+}
+
+function openRecipe(name){document.getElementById('recipeTitle').textContent=name;document.getElementById('recipeImage').src=recipes[name]||recipes['Sausage Fried Rice'];document.getElementById('recipeImage').style.display='';if(name==='Peruvian Chicken'){renderPeruvianChickenRecipe();}else if(drinkRecipeDetails[name]){renderDrinkRecipe(name);}else{document.getElementById('recipeDetails').innerHTML='<strong>Recipe details are being curated.</strong><p>The complete ingredients and instructions will be added when supplied.</p>';}overlay.classList.add('open');menuPanel.classList.remove('open');}function closeRecipe(){overlay.classList.remove('open');}
+document.querySelectorAll('[data-recipe]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();openRecipe(el.dataset.recipe);}));document.getElementById('recipeClose').addEventListener('click',closeRecipe);document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeRecipe();menuPanel.classList.remove('open');}if(!overlay.classList.contains('open')&&e.key==='ArrowRight')move(1);if(!overlay.classList.contains('open')&&e.key==='ArrowLeft')move(-1);});
+
+// Background music is streamed from the supplied YouTube video.
+// The player stays visually hidden; the gallery's existing button starts/stops playback.
+const musicToggle=document.getElementById('musicToggle');
+const musicVideoId='RY3wew6vFhc';
+const musicFrame=document.createElement('iframe');
+musicFrame.title='Just Cook gallery background music';
+// YouTube requires an embedded player of at least 200x200 pixels.
+musicFrame.width='200';
+musicFrame.height='200';
+musicFrame.tabIndex=-1;
+musicFrame.setAttribute('aria-hidden','true');
+musicFrame.allow='autoplay; encrypted-media; picture-in-picture';
+musicFrame.style.cssText='position:fixed;width:200px;height:200px;left:-220px;bottom:0;opacity:0.01;pointer-events:none;border:0;';
+musicFrame.src='https://www.youtube.com/embed/'+musicVideoId+'?enablejsapi=1&autoplay=0&controls=0&loop=1&playlist='+musicVideoId+'&playsinline=1&rel=0';
+let musicFrameReady=false;
+let pendingMusicCommand=null;
+musicFrame.addEventListener('load',()=>{
+  musicFrameReady=true;
+  if(pendingMusicCommand){
+    const command=pendingMusicCommand;
+    pendingMusicCommand=null;
+    sendYouTubeCommand(command);
+  }
+});
+document.body.appendChild(musicFrame);
+let musicPlaying=false;
+function sendYouTubeCommand(command){
+  if(!musicFrame.contentWindow){
+    pendingMusicCommand=command;
+    return;
+  }
+  if(!musicFrameReady){
+    pendingMusicCommand=command;
+    return;
+  }
+  musicFrame.contentWindow.postMessage(JSON.stringify({event:'command',func:command,args:[]}), 'https://www.youtube.com');
+}
+function startMusic(){
+  musicPlaying=true;
+  sendYouTubeCommand('playVideo');
+  musicToggle.setAttribute('aria-pressed','true');
+  musicToggle.setAttribute('aria-label','Mute background music');
+  musicToggle.querySelector('.music-symbol').textContent='🔇';
+}
+function stopMusic(){
+  musicPlaying=false;
+  sendYouTubeCommand('pauseVideo');
+  musicToggle.setAttribute('aria-pressed','false');
+  musicToggle.setAttribute('aria-label','Play background music');
+  musicToggle.querySelector('.music-symbol').textContent='♫';
+}
+musicToggle.addEventListener('click',()=>musicPlaying?stopMusic():startMusic());
+
+updateProgress();
+</script></body></html>
+
+<style id="upscaled-gallery-background-fix">
+.gallery-photo-background{position:absolute!important;inset:0!important;z-index:0!important;background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;}
+.gallery-shell>.ceiling,.gallery-shell>.wall,.gallery-shell>.baseboard,.gallery-shell>.floor{display:none!important;}
+.gallery-shell{background:#d8d7d4!important;}
+</style>

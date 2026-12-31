@@ -1,16 +1,17 @@
-JUST COOK — WEBSITE PACKAGE
+JUST COOK — WEBSITE PACKAGE WITH SEPARATE ASSETS
 
-Contents
-- just_cook_gallery_with_cutlery_logo.html: the standalone website.
+Folder structure
+- index.html — website entry point
+- assets/ — image files extracted from the website's embedded image data
 
-How to preview
-1. Extract this ZIP file.
-2. Open the HTML file in a modern web browser.
+Preview
+1. Extract the ZIP while keeping the folder structure intact.
+2. Open index.html in a modern browser.
 
-How to publish
-- Netlify Drop: visit https://app.netlify.com/drop and upload the extracted HTML file.
-- For a simple static site, you can also rename the HTML file to index.html before uploading.
+Publish
+Upload the entire extracted folder (index.html and assets/) to a static host such as Netlify Drop. Do not upload index.html by itself, because it now references the assets folder.
 
-Notes
-- Most artwork and visual assets are embedded directly in the HTML.
-- The Peruvian chicken image and YouTube music embed use external services and require an internet connection.
+External services
+- The Peruvian Chicken photo is still loaded from its external image host.
+- Background music is streamed from YouTube.
+Both require an internet connection.
